@@ -16,12 +16,12 @@ class ProdukController extends Controller
             $query = $query->where("nama","like","%".$request->search."%")
                         ->orWhere('deskripsi','like',"%".$request->search."%");
         }
-        $produks = $query->with('kategoris')->latest()->paginate(8);
+        $produks = $query->with('kategori')->latest()->paginate(8);
         // dd($produks);
         return view("produk.produk-list",compact("produks"));
     }
 
-    public function create(){
+    public function buat(){
         $kategoris = Kategori::all();
         return view("produk.buat",compact("kategoris"));
     }
